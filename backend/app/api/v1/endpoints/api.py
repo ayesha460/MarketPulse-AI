@@ -15,7 +15,7 @@ from app.analytics.technical import technical_engine
 from app.analytics.risk import risk_engine
 from app.analytics.signals import research_engine
 from app.analytics.transmission import market_transmission_engine
-from app.data_sources.news_collector import NewsValidator
+
 
 router = APIRouter()
 
@@ -38,7 +38,10 @@ def get_market_overview(db: Session = Depends(get_db)):
     now_ist = datetime.now(IST)
     
     # News sentiment statistics
+    try:
     articles = db.query(NewsArticle).all()
+except Exception:
+    articles = []
     sentiments = [a.sentiment.sentiment for a in articles if a.sentiment]
     pos = sentiments.count("positive")
     neg = sentiments.count("negative")
