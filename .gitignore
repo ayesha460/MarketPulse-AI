@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+.env
+marketpulse.db
+.pytest_cache/
+
+# Node
+node_modules/
+node-dist/
+dist/
+.DS_Store
+
+# Logs
+*.log
+venv/
+.venv/
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+.pytest_cache/
+*.db
+*.sqlite
